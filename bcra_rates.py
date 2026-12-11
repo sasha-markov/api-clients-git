@@ -86,10 +86,16 @@ class ExchangeRateClient:
                 '; '.join(str(m) for m in payload['errorMessages'])
             )
         body_status = payload.get('status')
+        try:
+            body_status = int(body_status) if body_status is not None
+        except TypeError as exc:
+            raise BcraAPIError(
+                f'Unexpected status {body_status} from {url}'
+            ) from exc
 
         return BcraEnvelope(
             http_status=http_status,
-            body_status=int(body_status),
+            body_status=body_status,
             results=payload.get('results'),
         )
 
