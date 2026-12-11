@@ -1,0 +1,9 @@
+syntax: glob
+
+*~
+.*_cache/
+__pycache__/
+*.log
+*.log.*
+*.pdf
+*-git/

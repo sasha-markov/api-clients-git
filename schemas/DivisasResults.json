@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/bcra_cambiarias/v1/DivisasResults.json",
+  "title": "BCRA Divisas Results",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["codigo", "denominacion"],
+    "additionalProperties": true,
+    "properties": {
+      "codigo": {
+        "type": "string"
+      },
+      "denominacion": {
+        "type": "string"
+      }
+    }
+  }
+}

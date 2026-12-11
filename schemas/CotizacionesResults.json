@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/bcra_cambiarias/v1/cotizacion_dia.json",
+  "title": "BCRA Cotizacion Dia",
+  "type": "object",
+  "required": ["fecha", "detalle"],
+  "additionalProperties": true,
+  "properties": {
+    "fecha": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "detalle": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["codigoMoneda", "descripcion", "tipoPase", "tipoCotizacion"],
+        "additionalProperties": true,
+        "properties": {
+          "codigoMoneda": {
+            "type": "string"
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "tipoPase": {
+            "type": ["number", "string"]
+          },
+          "tipoCotizacion": {
+            "type": ["number", "string"]
+          }
+        }
+      }
+    }
+  }
+}
