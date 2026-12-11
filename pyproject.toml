@@ -18,4 +18,4 @@ select = ['E', 'F', 'ERA', 'S']
 ignore = ['E501']
 
 [tool.ruff.lint.per-file-ignores]
-"tests.py" = ['S101']
+"test_bcra_rates.py" = ['S101']

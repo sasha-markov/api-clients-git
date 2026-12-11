@@ -90,7 +90,7 @@ class ExchangeRateClient:
         return BcraEnvelope(
             http_status=http_status,
             body_status=int(body_status),
-            results=payload.get('results')
+            results=payload.get('results'),
         )
 
     def get_currencies(self) -> BcraEnvelope:
@@ -98,7 +98,7 @@ class ExchangeRateClient:
         return self._get('Maestros/Divisas')
 
     def get_exchange_rates(
-            self, fecha: date | None = None
+        self, fecha: date | None = None
     ) -> BcraEnvelope:
         """Get exchange rates for a date (YYYY-MM-DD), or latest if
         omitted."""

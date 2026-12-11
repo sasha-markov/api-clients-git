@@ -19,46 +19,6 @@ def results_schema(request):
         pytest.fail(f'Schema file error: {e}')
 
 
-@pytest.fixture(scope='module')
-def divisas_results_schema():
-    schema_path = (
-        Path(__file__).parent / 'schemas' / 'DivisasResults.json'
-    )
-    try:
-        with open(schema_path) as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError) as e:
-        pytest.fail(f'Schema file error: {e}')
-
-
-@pytest.fixture(scope='module')
-def cotizaciones_results_schema():
-    schema_path = (
-        Path(__file__).parents[0]
-        / 'schemas'
-        / 'CotizacionesResults.json'
-    )
-    try:
-        with open(schema_path) as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError) as e:
-        pytest.fail(f'Schema file error: {e}')
-
-
-@pytest.fixture(scope='module')
-def evolucion_results_schema():
-    schema_path = (
-        Path(__file__).parents[0]
-        / 'schemas'
-        / 'EvolucionResults.json'
-    )
-    try:
-        with open(schema_path) as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError) as e:
-        pytest.fail(f'Schema file error: {e}')
-
-
 @pytest.mark.parametrize(
     'results_schema', ['DivisasResults'], indirect=True
 )
@@ -72,6 +32,7 @@ def test_get_currencies(results_schema):
             schema=results_schema,
         )
 
+
 @pytest.mark.parametrize(
     'results_schema', ['CotizacionesResults'], indirect=True
 )
@@ -84,6 +45,7 @@ def test_get_exchange_rates(results_schema):
             instance=response_envelope.results,
             schema=results_schema,
         )
+
 
 @pytest.mark.parametrize(
     'results_schema', ['CotizacionesResults'], indirect=True
@@ -101,7 +63,7 @@ def test_get_exchange_rates_valid_date(results_schema):
         )
 
 
-def test_get_exchange_rates_invalid_date(cotizaciones_results_schema):
+def test_get_exchange_rates_invalid_date():
     with ExchangeRateClient() as client:
         with pytest.raises(BcraAPIError):
             client.get_exchange_rates(date(1025, 12, 12))
@@ -110,7 +72,7 @@ def test_get_exchange_rates_invalid_date(cotizaciones_results_schema):
 @pytest.mark.parametrize(
     'results_schema', ['EvolucionResults'], indirect=True
 )
-def test_get_exchange_rates_history(evolucion_results_schema):
+def test_get_exchange_rates_history(results_schema):
     with ExchangeRateClient() as client:
         response_envelope = client.get_exchange_rates_history(
             Moneda.USD
